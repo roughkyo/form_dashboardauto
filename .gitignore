@@ -1,0 +1,43 @@
+# =====================================================================
+# 개인정보 보호: 연수생 명단, 학습자(학생) 명단, 원본 출석부/명렬표 제외
+# =====================================================================
+primary_data/
+secondary_data/*명단*
+secondary_data/*명렬*
+secondary_data/roster_*
+secondary_data/student*
+secondary_data/learner*
+secondary_data/*.xlsx
+**/*명단*
+**/*명렬*
+**/*roster*
+**/*student*
+**/*learner*
+**/*trainee*
+**/*participants*
+*.xlsx
+*.xls
+
+# 환경변수 / API 키 / 인증 파일
+.env
+.env.*
+credentials.json
+token.json
+.clasprc.json
+scripts/05_upload_notion_images.py
+intermediate_results/notion_image_uploads.json
+scripts/04_render_eli5_diagrams.py
+intermediate_results/eli5_diagrams/
+visualizations/eli5_*.png
+
+# Dependencies & build artifacts
+node_modules/
+.next/
+out/
+dist/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

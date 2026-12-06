@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <base target="_top">
+  <title>AI·디지털 수업 긍정 사례 실시간 Insights</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+
+  /* =====================================================================
+     Liquid Glass & Limestone Design System
+     Inspired by Analytics Drag-and-Drop Dashboard (Light / Dark Glass)
+     ===================================================================== */
+  :root,
+  [data-theme="light"] {
+    --bg-color: #d9dad4;
+    --bg-canvas: radial-gradient(ellipse at 10% 5%, #ebece6 0%, transparent 55%),
+                 radial-gradient(ellipse at 92% 42%, #c9cbc4 0%, transparent 56%),
+                 #d9dad4;
+    --glass: rgba(255, 255, 253, 0.56);
+    --glass-strong: rgba(249, 250, 246, 0.90);
+    --glass-solid: #fafaf7;
+    --glass-hover: rgba(255, 255, 255, 0.76);
+    --edge: rgba(255, 255, 255, 0.72);
+    --edge-hi: rgba(15, 23, 42, 0.12);
+    --chip: rgba(15, 23, 42, 0.055);
+    --text-primary: #141b24;
+    --text-secondary: #435061;
+    --text-muted: #647182;
+    --cat-1: #2563eb;
+    --cat-2: #0ea5e9;
+    --cat-3: #6366f1;
+    --cat-4: #10b981;
+    --cat-5: #f59e0b;
+    --cat-6: #ec4899;
+    --mint: #10b981;
+    --coral: #ef4444;
+    --accent-soft: rgba(37, 99, 235, 0.12);
+    --pill-bg: rgba(255, 255, 255, 0.92);
+    --pill-shadow: 0 4px 14px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+    --shadow-card: 0 28px 54px -34px rgba(52, 58, 52, 0.34),
+                   0 10px 24px -18px rgba(52, 58, 52, 0.22),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --shadow-hover: 0 32px 62px -30px rgba(37, 99, 235, 0.24),
+                    0 14px 30px -18px rgba(15, 23, 42, 0.20),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --cloud-fill: rgba(255, 255, 255, 0.72);
+    --cloud-stroke: rgba(37, 99, 235, 0.20);
+    --spotlight: rgba(255, 255, 255, 0.55);
+    --radius-card: 22px;
+  }
+
+  [data-theme="dark"] {
+    --bg-color: #272a29;
+    --bg-canvas: radial-gradient(ellipse at 8% 3%, #454943 0%, transparent 58%),
+                 radial-gradient(ellipse at 96% 45%, #343a37 0%, transparent 54%),
+                 #272a29;
+    --glass: rgba(37, 42, 40, 0.58);
+    --glass-strong: rgba(45, 50, 48, 0.92);
+    --glass-solid: #2d3230;
+    --glass-hover: rgba(54, 61, 58, 0.74);
+    --edge: rgba(255, 255, 255, 0.14);
+    --edge-hi: rgba(255, 255, 255, 0.20);
+    --chip: rgba(255, 255, 255, 0.08);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --cat-1: #60a5fa;
+    --cat-2: #38bdf8;
+    --cat-3: #818cf8;
+    --cat-4: #34d399;
+    --cat-5: #fbbf24;
+    --cat-6: #f472b6;
+    --mint: #34d399;
+    --coral: #f87171;
+    --accent-soft: rgba(96, 165, 250, 0.18);
+    --pill-bg: rgba(255, 255, 255, 0.16);
+    --pill-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --shadow-card: 0 28px 54px -32px rgba(0, 0, 0, 0.55),
+                   0 10px 24px -18px rgba(0, 0, 0, 0.40),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --shadow-hover: 0 34px 64px -28px rgba(96, 165, 250, 0.26),
+                    0 14px 30px -16px rgba(0, 0, 0, 0.50),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --cloud-fill: rgba(30, 36, 35, 0.65);
+    --cloud-stroke: rgba(96, 165, 250, 0.28);
+    --spotlight: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--bg-canvas);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Manrope', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.35s ease, color 0.25s ease;
+  }
+
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  .page-shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 18px 24px 54px;
+  }
+
+  @media (max-width: 768px) {
+    .page-shell { padding: 14px 14px 40px; }
+  }
+
+  /* Glass Surface Utility */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(1.45);
+    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    border: 1px solid var(--edge);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Top Floating Liquid Glass Header (.ixd-top) */
+  .ixd-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+  }
+
+  .brand .mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cat-1), var(--cat-3));
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
+  }
+
+  /* Liquid Pill Tab Bar */
+  .tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .tabs .pill {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: var(--pill-bg);
+    box-shadow: var(--pill-shadow);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .tabs button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+
+  .tabs button:hover,
+  .tabs button.active {
+    color: var(--text-primary);
+  }
+
+  .top-right-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--glass-hover);
+    transform: translateY(-1px);
+  }
+
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    gap: 2px;
+  }
+
+  .theme-switch button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s ease;
+  }
+
+  .theme-switch button.active {
+    background: var(--pill-bg);
+    color: var(--text-primary);
+    box-shadow: var(--pill-shadow);
+  }
+
+  .notif-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+    border: 1.5px solid var(--glass-solid);
+  }
+
+  /* Toolbar / Page Header */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .toolbar h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .toolbar .sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.30);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: pulse-dot 1.8s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .search-input {
+    height: 38px;
+    padding: 0 14px 0 36px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-primary);
+    outline: none;
+    width: 210px;
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .ctrl-btn {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--glass-hover);
+    transform: translateY(-1px);
+  }
+
+  .ctrl-cta {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.65);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .ctrl-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.8);
+  }
+
+  /* Glass Cards + Pointer Spotlight + Drag Handle */
+  .card {
+    position: relative;
+    border-radius: var(--radius-card);
+    padding: 22px 22px 20px;
+    overflow: hidden;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), var(--spotlight), transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .card:hover::before { opacity: 1; }
+  .card:hover { box-shadow: var(--shadow-hover); }
+
+  /* 6-dot Drag & Drop Card Grip Handle */
+  .drag-handle {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: grab;
+    opacity: 0.45;
+    transition: all 0.16s ease;
+  }
+
+  .card:hover .drag-handle,
+  .drag-handle:focus-visible {
+    opacity: 1;
+    background: var(--chip);
+    border-color: var(--edge-hi);
+    color: var(--text-primary);
+  }
+
+  .card.dragging {
+    opacity: 0.55;
+    outline: 2px solid var(--cat-1);
+    cursor: grabbing;
+  }
+
+  .card.drag-over {
+    outline: 2px dashed var(--cat-1);
+    outline-offset: 4px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .card-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .card-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 4px 0;
+  }
+
+  /* Grid Layouts */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .span-3 { grid-column: span 3 / span 3; }
+  .span-4 { grid-column: span 4 / span 4; }
+  .span-5 { grid-column: span 5 / span 5; }
+  .span-6 { grid-column: span 6 / span 6; }
+  .span-7 { grid-column: span 7 / span 7; }
+  .span-8 { grid-column: span 8 / span 8; }
+  .span-12 { grid-column: span 12 / span 12; }
+
+  @media (max-width: 1080px) {
+    .span-3 { grid-column: span 6 / span 6; }
+    .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12 / span 12; }
+  }
+
+  @media (max-width: 600px) {
+    .span-3 { grid-column: span 12 / span 12; }
+  }
+
+  /* KPI Tiles */
+  .kpi-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+
+  .kpi-val {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .spark-wrap {
+    height: 52px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Delta & Chips */
+  .delta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .delta-up { background: rgba(16, 185, 129, 0.16); color: var(--mint); }
+  .delta-blue { background: var(--accent-soft); color: var(--cat-1); }
+  .delta-amber { background: rgba(245, 158, 11, 0.16); color: var(--cat-5); }
+  .delta-pink { background: rgba(236, 72, 153, 0.15); color: var(--cat-6); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--chip);
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover { border-color: var(--cat-1); color: var(--text-primary); }
+
+  /* True Cloud-Shaped Word Cloud Stage */
+  .cloud-stage-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cloud-stage-wrap.large {
+    min-height: 440px;
+  }
+
+  .cloud-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .cloud-word {
+    cursor: pointer;
+    font-family: 'Pretendard', 'Manrope', sans-serif;
+    font-weight: 800;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+    user-select: none;
+  }
+
+  .cloud-word:hover {
+    transform: scale(1.14);
+    filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.28));
+  }
+
+  .cloud-word.selected {
+    fill: #ffffff !important;
+    filter: drop-shadow(0 2px 10px rgba(37, 99, 235, 0.65));
+  }
+
+  /* Edge-Case Keywords Section */
+  .edge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 1024px) { .edge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .edge-grid { grid-template-columns: 1fr; } }
+
+  .edge-card {
+    background: var(--glass-strong);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 13px 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .edge-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--cat-6);
+    box-shadow: 0 12px 26px -14px rgba(236, 72, 153, 0.35);
+  }
+
+  .edge-card.selected {
+    border: 2px solid var(--cat-6);
+    background: rgba(236, 72, 153, 0.08);
+  }
+
+  /* Executive Summary Highlights */
+  .summary-headline {
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 8px 0 10px;
+    color: var(--text-primary);
+  }
+
+  .summary-bullets {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .highlight-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--edge-hi);
+  }
+
+  @media (max-width: 900px) { .highlight-strip { grid-template-columns: 1fr; } }
+
+  .highlight-item {
+    background: var(--chip);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+  }
+
+  /* Cluster Grid & Case Feed */
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) { .cluster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .cluster-grid { grid-template-columns: 1fr; } }
+
+  .cluster-card {
+    background: var(--glass-strong);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .cluster-card:hover { transform: translateY(-2px); border-color: var(--cat-1); }
+  .cluster-card.active { border: 2px solid var(--cat-1); }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) { .cases-grid { grid-template-columns: 1fr; } }
+
+  .case-card {
+    background: var(--glass-strong);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .case-card:hover { border-color: var(--cat-1); transform: translateY(-1px); }
+
+  .qa-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 2px; }
+  .qa-text { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+
+  /* View Sections */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: var(--glass-strong);
+    border: 1px solid var(--edge);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 26px;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.30);
+    color: var(--text-primary);
+  }
+
+  .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-field label { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+  .form-field input, .form-field textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--edge-hi);
+    background: var(--glass-solid);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--cat-1); }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 90;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.22s ease;
+    pointer-events: none;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 상단 플로팅 리퀴드 글래스 네비게이션 (.ixd-top) -->
+    <header class="ixd-top">
+      <div class="brand glass">
+        <span class="mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16l5-5 4 4 7-8"/>
+          </svg>
+        </span>
+        <span>AI 수업 Insights</span>
+      </div>
+
+      <nav class="tabs glass" id="navTabs" aria-label="대시보드 페이지">
+        <span class="pill" id="navPill" aria-hidden="true"></span>
+        <button type="button" class="active" data-view="overview" onclick="switchView('overview')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>
+          <span>통합 분석</span>
+        </button>
+        <button type="button" data-view="wordcloud" onclick="switchView('wordcloud')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>워드 클라우드</span>
+        </button>
+        <button type="button" data-view="edgecases" onclick="switchView('edgecases')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>엣지케이스</span>
+        </button>
+        <button type="button" data-view="clusters" onclick="switchView('clusters')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.5 7.5 6.5 16.5M13.5 7.5l4 9M8 19h8"/></svg>
+          <span>수업 군집</span>
+        </button>
+        <button type="button" data-view="cases" onclick="switchView('cases')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>전체 사례</span>
+        </button>
+      </nav>
+
+      <div class="top-right-tools">
+        <button class="icon-btn glass" onclick="manualRefresh()" title="지금 새로고침">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn glass" onclick="toggleAutoPoll()" id="autoPollBtn" title="실시간 5초 자동 동기화 켜기/끄기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span id="newArrivalDot" class="notif-dot" style="display:none;"></span>
+        </button>
+
+        <div class="theme-switch glass" role="group" aria-label="화이트모드 다크모드 설정">
+          <button type="button" id="btnThemeLight" class="active" onclick="applyTheme('light', true)" title="화이트모드">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span>화이트</span>
+          </button>
+          <button type="button" id="btnThemeDark" onclick="applyTheme('dark', true)" title="다크모드">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+            <span>다크</span>
+          </button>
+        </div>
+
+        <button class="icon-btn glass" onclick="openSpreadsheet()" title="연동 구글 스프레드시트 열기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 페이지 툴바 -->
+    <section class="toolbar" id="pageToolbar">
+      <div>
+        <h1 id="pageHeading">AI·디지털 수업 사례 Insights</h1>
+        <div class="sub-row">
+          <span class="live-pill" id="liveBadge">
+            <span class="live-dot"></span>
+            <span id="liveStatusText">실시간 연동 (5초)</span>
+          </span>
+          <span id="lastUpdatedLabel">동기화 준비 중...</span>
+          <span>· 카드 상단 핸들을 드래그해 배치 순서를 자유롭게 바꿀 수 있습니다.</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute; left:13px; color:var(--text-muted); pointer-events:none;">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="globalSearch" class="search-input glass" type="text" placeholder="닉네임·도구·키워드 검색..." oninput="applyFilters()" />
+        </div>
+
+        <select id="courseSheetFilter" class="ctrl-btn glass" onchange="onScopeChange()" aria-label="과목 또는 연수 선택" style="display:none;"></select>
+
+        <select id="gradeFilter" class="ctrl-btn glass" onchange="onScopeChange()" aria-label="학년 필터" style="display:none;">
+          <option value="all">전체 학년</option>
+        </select>
+
+        <select id="classFilter" class="ctrl-btn glass" onchange="onScopeChange()" aria-label="반 필터" style="display:none;">
+          <option value="all">전체 반</option>
+        </select>
+
+        <select id="clusterFilter" class="ctrl-btn glass" onchange="applyFilters()" aria-label="군집 필터">
+          <option value="all">전체 군집</option>
+        </select>
+
+        <select id="tierFilter" class="ctrl-btn glass" onchange="applyFilters()" aria-label="활용도 필터">
+          <option value="all">활용도 전체</option>
+          <option value="high">꾸준히 활용 (상)</option>
+          <option value="medium">간헐적 활용 (중)</option>
+        </select>
+
+        <button class="ctrl-btn glass" onclick="resetCardOrder()" id="resetLayoutBtn" style="display:none;">
+          레이아웃 초기화
+        </button>
+
+        <button class="ctrl-btn glass" onclick="resetAllFilters()" id="resetFilterBtn" style="display:none;">
+          필터 초기화 ✕
+        </button>
+
+        <button class="ctrl-btn glass" onclick="openModal('formBuilderModal')">
+          📝 새 과목·연수 폼 만들기
+        </button>
+
+        <button class="ctrl-btn glass" onclick="openFormOrSheet()">
+          구글 설문 응답하기 ↗
+        </button>
+
+        <button class="ctrl-cta" onclick="openModal('addModal')">
+          + 사례 등록
+        </button>
+      </div>
+    </section>
+
+    <!-- 활성 필터 칩 바 -->
+    <div id="activeFilterChipBar" style="display:none; margin-bottom:16px; gap:8px; align-items:center; flex-wrap:wrap;"></div>
+
+    <!-- VIEW 1: 통합 분석 보드 (드래그 앤 드롭 카드 재배치 지원) -->
+    <section id="view-overview" class="view-section active">
+      <div class="board-grid" id="overviewBoard">
+        <!-- KPI 1 -->
+        <article class="card glass span-3" data-card-id="kpi-total" data-tilt="4" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <h2 class="card-title">총 긍정 사례</h2>
+            <span class="delta-badge delta-blue" id="kpiModeBadge">실시간 NLP</span>
+          </div>
+          <div class="card-kicker">TOTAL RESPONSES</div>
+          <div class="kpi-row">
+            <span class="kpi-val tabular-nums" id="kpiTotal">0건</span>
+            <span class="delta-badge delta-up" id="kpiTotalDelta">실시간 누적</span>
+          </div>
+          <div class="spark-wrap"><canvas id="sparkTotal"></canvas></div>
+        </article>
+
+        <!-- KPI 2 -->
+        <article class="card glass span-3" data-card-id="kpi-tools" data-tilt="4" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <h2 class="card-title">활용 AI·디지털 도구</h2>
+            <span style="font-size:12px; color:var(--text-muted);" id="kpiTopToolLabel">-</span>
+          </div>
+          <div class="card-kicker">ACTIVE TOOLS</div>
+          <div class="kpi-row">
+            <span class="kpi-val tabular-nums" id="kpiTools">0종</span>
+            <span class="delta-badge delta-up" id="kpiSchoolsDelta">0회 언급</span>
+          </div>
+          <div class="spark-wrap"><canvas id="sparkTools"></canvas></div>
+        </article>
+
+        <!-- KPI 3 -->
+        <article class="card glass span-3" data-card-id="kpi-high" data-tilt="4" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <h2 class="card-title">현재 지속 활용률</h2>
+            <span style="font-size:12px; color:var(--text-muted);" id="kpiHighCountLabel">0명 꾸준히</span>
+          </div>
+          <div class="card-kicker">ONGOING USAGE</div>
+          <div class="kpi-row">
+            <span class="kpi-val tabular-nums" id="kpiHighRate">0%</span>
+            <span class="delta-badge delta-up" id="kpiHighDelta">안착</span>
+          </div>
+          <div class="spark-wrap"><canvas id="sparkHigh"></canvas></div>
+        </article>
+
+        <!-- KPI 4 -->
+        <article class="card glass span-3" data-card-id="kpi-edge" data-tilt="4" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <h2 class="card-title">엣지케이스 & 링크</h2>
+            <span style="font-size:12px; color:var(--text-muted);" id="kpiLinkCountLabel">0건 첨부</span>
+          </div>
+          <div class="card-kicker">NICHE SIGNALS & LINKS</div>
+          <div class="kpi-row">
+            <span class="kpi-val tabular-nums" id="kpiEdgeCount">0개</span>
+            <span class="delta-badge delta-pink" id="kpiLinkRateBadge">링크 0%</span>
+          </div>
+          <div class="spark-wrap"><canvas id="sparkLinks"></canvas></div>
+        </article>
+
+        <!-- 핵심 요약 카드 -->
+        <article class="card glass span-12" data-card-id="executive-summary" data-tilt="1.5" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <span class="delta-badge delta-blue" id="analysisEngineTag">⚡ 실시간 핵심 요약</span>
+              <h2 class="summary-headline" id="summaryHeadline">데이터를 불러오는 중입니다...</h2>
+            </div>
+          </div>
+          <ul class="summary-bullets" id="summaryBullets"></ul>
+          <div class="highlight-strip" id="summaryHighlights"></div>
+        </article>
+
+        <!-- 구름 모양 실시간 워드 클라우드 (7컬럼) -->
+        <article class="card glass span-7" data-card-id="wordcloud-card" data-tilt="1.5" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">실시간 수업 키워드 워드 클라우드</h2>
+              <p class="card-sub">구름 실루엣 안에 핵심 키워드를 빈도순 나선형으로 배치했습니다. 단어 클릭 시 사례가 필터링됩니다.</p>
+            </div>
+            <span class="delta-badge delta-blue" id="wcCountChip">상위 0개</span>
+          </div>
+          <div id="wordCloudStage" class="cloud-stage-wrap"></div>
+        </article>
+
+        <!-- 수업 활용 군집 vs 상위 도구 막대 차트 (5컬럼) -->
+        <article class="card glass span-5" data-card-id="cluster-bar-card" data-tilt="1.5" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">수업 활용 군집 vs 상위 도구</h2>
+              <p class="card-sub">교실 맥락별 군집 비중과 주요 도구 분포</p>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="ctrl-btn glass" style="height:30px; padding:0 11px; font-size:12px;" onclick="setRightChartMode('cluster')" id="btnModeCluster">군집</button>
+              <button class="ctrl-btn glass" style="height:30px; padding:0 11px; font-size:12px;" onclick="setRightChartMode('tools')" id="btnModeTools">도구</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; margin:6px 0 12px; flex-wrap:wrap;" id="barLegendSummary"></div>
+          <div style="height:250px; position:relative;">
+            <canvas id="clusterBarChart"></canvas>
+          </div>
+        </article>
+
+        <!-- ✨ 엣지케이스 키워드 전용 섹션 (12컬럼) -->
+        <article class="card glass span-12" data-card-id="edge-cases-card" data-tilt="1.2" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <span class="delta-badge delta-pink" style="margin-bottom:6px;">✨ Edge-Case Signals · 소수 정예 독창 사례</span>
+              <h2 class="card-title">엣지케이스 키워드 (놓치기 아까운 숨은 수업 꿀팁)</h2>
+              <p class="card-sub">다수가 쓰는 주류 도구 외에 소수(1~2명) 선생님만 독창적으로 시도한 희소 키워드와 활용 사례입니다. 카드를 클릭하면 해당 사례로 바로 필터링됩니다.</p>
+            </div>
+            <span class="delta-badge delta-amber" id="edgeBadgeSummary">희소 시그널 0건</span>
+          </div>
+          <div id="edgeCasesGrid" class="edge-grid"></div>
+        </article>
+
+        <!-- 실시간 누적 유입 추이 (8컬럼) -->
+        <article class="card glass span-8" data-card-id="timeline-card" data-tilt="1.5" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">실시간 응답 유입 추이</h2>
+              <p class="card-sub">시간대별 신규 응답 및 누적 사례 변화</p>
+            </div>
+            <span class="delta-badge delta-up">실시간 집계</span>
+          </div>
+          <div style="height:220px; position:relative;">
+            <canvas id="timelineAreaChart"></canvas>
+          </div>
+        </article>
+
+        <!-- 군집별 점유율 도넛 (4컬럼) -->
+        <article class="card glass span-4" data-card-id="donut-card" data-tilt="1.5" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">군집별 점유율</h2>
+              <p class="card-sub">Top 4 수업 유형 및 기타</p>
+            </div>
+          </div>
+          <div style="height:220px; position:relative;">
+            <canvas id="clusterDonutChart"></canvas>
+          </div>
+        </article>
+
+        <!-- 의미 군집 카드 그리드 -->
+        <article class="card glass span-12" data-card-id="cluster-cards" data-tilt="1" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">수업 사례 의미 군집 (Semantic Clusters)</h2>
+              <p class="card-sub">6대 교수학습 활용 군집으로 자동 분류했습니다. 군집 카드를 클릭하면 사례가 필터링됩니다.</p>
+            </div>
+          </div>
+          <div id="clusterCardsGrid" class="cluster-grid"></div>
+        </article>
+
+        <!-- 실시간 응답 피드 -->
+        <article class="card glass span-12" data-card-id="cases-feed" data-tilt="0" draggable="true">
+          <button type="button" class="drag-handle" title="드래그해 카드 순서 변경" aria-label="카드 이동">⋮⋮</button>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">실시간 응답 사례 피드</h2>
+              <p class="card-sub" id="feedCountDesc">총 0건의 사례가 표시됩니다.</p>
+            </div>
+          </div>
+          <div id="casesFeedGrid" class="cases-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 대형 구름 워드 클라우드 전용 -->
+    <section id="view-wordcloud" class="view-section">
+      <div class="board-grid">
+        <article class="card glass span-8">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">대형 구름형 인터랙티브 워드 클라우드</h2>
+              <p class="card-sub">빈도가 높을수록 구름 중앙에 크게 배치되며, 클릭 시 해당 키워드 사례만 필터링됩니다.</p>
+            </div>
+          </div>
+          <div id="wordCloudStageLarge" class="cloud-stage-wrap large"></div>
+        </article>
+        <article class="card glass span-4">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">핵심 키워드 TOP 20</h2>
+              <p class="card-sub">클릭 시 필터 적용</p>
+            </div>
+          </div>
+          <div id="keywordRankList" style="display:flex; flex-direction:column; gap:8px; max-height:440px; overflow-y:auto;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 엣지케이스 전용 -->
+    <section id="view-edgecases" class="view-section">
+      <article class="card glass">
+        <div class="card-head">
+          <div>
+            <span class="delta-badge delta-pink" style="margin-bottom:6px;">✨ Edge-Case Discovery</span>
+            <h2 class="card-title">소수 정예 엣지케이스 키워드 & 독창적 수업 아이디어</h2>
+            <p class="card-sub">연수 참여 선생님 중 1~2분만 시도한 참신한 도구·활용 키워드를 모아 보여줍니다.</p>
+          </div>
+        </div>
+        <div id="edgeCasesGridFull" class="edge-grid"></div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: 수업 군집 상세 -->
+    <section id="view-clusters" class="view-section">
+      <article class="card glass">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">군집별 상세 분포 및 소속 사례</h2>
+            <p class="card-sub">각 수업 군집의 특징과 소속 선생님 사례를 한눈에 비교합니다.</p>
+          </div>
+        </div>
+        <div id="clusterDetailedBoard" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </article>
+    </section>
+
+    <!-- VIEW 5: 전체 사례 탐색기 -->
+    <section id="view-cases" class="view-section">
+      <article class="card glass">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">전체 응답 사례 탐색기</h2>
+            <p class="card-sub" id="fullCasesDesc">모든 선생님의 설문 응답 원문과 자료 링크를 확인합니다.</p>
+          </div>
+        </div>
+        <div id="fullCasesGrid" class="cases-grid"></div>
+      </article>
+    </section>
+  </div>
+
+  <!-- 사례 직접 등록 모달 -->
+  <div id="addModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('addModal')">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:14px;">
+        <div>
+          <h3 class="card-title" style="font-size:18px;">AI·디지털 수업 긍정 사례 등록</h3>
+          <p class="card-sub">등록 시 구글 스프레드시트와 대시보드에 즉시 반영됩니다.</p>
+        </div>
+        <button class="icon-btn glass" onclick="closeModal('addModal')" style="width:32px;height:32px;">✕</button>
+      </div>
+      <form id="caseForm" onsubmit="handleCaseSubmit(event)">
+        <div class="form-field">
+          <label>닉네임 *</label>
+          <input type="text" id="fRespondent" required placeholder="예: 광양고 양석재 또는 재미있는 별명" />
+        </div>
+        <div class="form-field">
+          <label>1️⃣ 자주 사용하는 AI / 디지털 도구 이름 *</label>
+          <input type="text" id="fTools" required placeholder="예: 패들렛 & 구글스프레드 시트" />
+        </div>
+        <div class="form-field">
+          <label>2️⃣ 어떤 상황에서?</label>
+          <input type="text" id="fSituation" placeholder="예: 수업: 프로젝트 수업에서 학생작품 갤러리 생성" />
+        </div>
+        <div class="form-field">
+          <label>3️⃣ 구체적으로 어떻게 활용하였는지 적어주세요</label>
+          <textarea id="fDetails" rows="3" placeholder="예: 학생들의 수행평가 과정을 업로드하고, 피드백 할 때 활용함."></textarea>
+        </div>
+        <div class="form-field">
+          <label>4️⃣ 지금은 잘 활용하고 있나요?</label>
+          <input type="text" id="fStatus" placeholder="예: 항상 사용하고 있음. 유료구독자" />
+        </div>
+        <div class="form-field">
+          <label>5️⃣ 자료 링크를 올려주실 수 있을까요?</label>
+          <input type="url" id="fLink" placeholder="예: https://padlet.com/..." />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+          <button type="button" class="ctrl-btn glass" onclick="closeModal('addModal')">취소</button>
+          <button type="submit" class="ctrl-cta" id="submitCaseBtn">시트에 저장 및 실시간 반영</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 새 과목/연수 구글 폼 자동 생성 모달 (학년/반 탭 분리 + 미포함 시 재확인) -->
+  <div id="formBuilderModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('formBuilderModal')">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:14px;">
+        <div>
+          <h3 class="card-title" style="font-size:18px;">📝 새 과목·연수 구글 폼 자동 생성</h3>
+          <p class="card-sub">과목이나 연수명이 달라지면 새로운 구글 폼을 만들고, 학년/반은 시트 안의 새 탭으로 자동 구분됩니다.</p>
+        </div>
+        <button class="icon-btn glass" onclick="closeModal('formBuilderModal')" style="width:32px;height:32px;">✕</button>
+      </div>
+      <form id="formBuilderForm" onsubmit="handleCreateCourseForm(event)">
+        <div class="form-field">
+          <label>과목명 또는 연수명 * (다르면 새 구글 폼으로 구분 생성)</label>
+          <input type="text" id="fbCourseName" required placeholder="예: 정보과, 기술가정, AI심화연수 3기" />
+        </div>
+        <div class="form-field">
+          <label>설문 제목</label>
+          <input type="text" id="fbSurveyTitle" value="AI·디지털 수업 긍정 사례 설문" />
+        </div>
+        <div class="form-field" style="flex-direction:row; align-items:center; gap:8px;">
+          <input type="checkbox" id="fbUseGradeClass" checked style="width:18px; height:18px;" onchange="toggleGradeClassInputs()" />
+          <label for="fbUseGradeClass" style="margin:0; cursor:pointer;">학년/반 구분 사용 (구글 시트 안에 학년/반별 새 탭 자동 생성)</label>
+        </div>
+        <div id="fbGradeClassBox" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-field">
+            <label>학년 목록 (쉼표 구분)</label>
+            <input type="text" id="fbGrades" value="1학년, 2학년, 3학년" />
+          </div>
+          <div class="form-field">
+            <label>반 목록 (쉼표 구분)</label>
+            <input type="text" id="fbClasses" value="1반, 2반, 3반" />
+          </div>
+        </div>
+        <div id="fbCreatedResult" style="display:none; padding:12px; border-radius:12px; background:var(--accent-soft); font-size:12.5px; margin-bottom:12px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="ctrl-btn glass" onclick="closeModal('formBuilderModal')">닫기</button>
+          <button type="submit" class="ctrl-cta" id="fbSubmitBtn">구글 폼 생성 및 시트 연동</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  
+<script>
+  // 로컬 QA 및 시연용 실시간 시뮬레이션 엔진 (Apps Script 백엔드 로직 미러링)
+  const DEMO_CLUSTERS = [
+    { id: 'collaboration', name: '프로젝트·협업 갤러리', shortName: '협업·갤러리', color: '#6366F1', bg: '#EEF2FF', description: '학생 산출물 공유, 모둠 활동, 실시간 보드 협업 중심 활용', keywords: ['패들렛','갤러리','프로젝트','모둠','협업','공유','작품','댓글'] },
+    { id: 'feedback', name: '형성평가·실시간 피드백', shortName: '평가·피드백', color: '#10B981', bg: '#ECFDF5', description: '수행 과정 점검, 퀴즈·설문 기반 즉각적 피드백 및 성찰', keywords: ['피드백','평가','형성평가','퀴즈','수행','점검','카훗','퀴지즈','멘티미터'] },
+    { id: 'genai', name: '생성형 AI·개별화 학습', shortName: '생성형 AI·맞춤', color: '#8B5CF6', bg: '#F5F3FF', description: 'ChatGPT·Gemini 등을 활용한 질문 생성, 맞춤형 튜터링·글쓰기 지원', keywords: ['chatgpt','gemini','notebooklm','프롬프트','질문','맞춤','에세이','독해'] },
+    { id: 'creative', name: '시각·멀티미디어 창작', shortName: '창작·시각화', color: '#F59E0B', bg: '#FFFBEB', description: '포스터, 카드뉴스, 인포그래픽, 영상·웹툰·음악 등 디지털 창작', keywords: ['캔바','미리캔버스','카드뉴스','포스터','suno','주제곡','창작','제작'] },
+    { id: 'data', name: '데이터·탐구·시뮬레이션', shortName: '데이터·탐구', color: '#0EA5E9', bg: '#F0F9FF', description: '스프레드시트·코딩·시뮬레이션 도구를 활용한 데이터 수집과 분석', keywords: ['스프레드시트','데이터','그래프','실험','탐구','알지오매스','추세선'] },
+    { id: 'workflow', name: '수업 설계·학급경영 자동화', shortName: '설계·자동화', color: '#EC4899', bg: '#FDF2F8', description: '수업 자료 구조화, 루브릭·생활기록부 지원, 학급 운영 효율화', keywords: ['노션','클래스룸','포트폴리오','아카이빙','세특','루브릭'] }
+  ];
+
+  const INITIAL_CASES = [
+    { rowNumber: 2, timeLabel: '12/05 09:00', respondent: '광양고 양석재', rawTools: '패들렛 & 구글스프레드 시트', tools: ['패들렛', '구글 스프레드시트'], situation: '수업: 프로젝트 수행평가 학생작품 갤러리 생성', details: '학생들의 수행평가 과정을 업로드하고, 피드백 할 때 활용함.', usageStatus: '항상 사용하고 있음. 유료구독자', usageTier: 'high', resourceLink: 'https://padlet.com/yangphago/2-k-m6nzqtyc2ggbgerz', hasLink: true, keywords: ['패들렛', '구글 스프레드시트', '수행평가', '프로젝트', '갤러리', '피드백'], clusterId: 'collaboration', clusterName: '프로젝트·협업 갤러리', summary: '패들렛 & 구글스프레드 시트 활용 · 프로젝트 수행평가 학생작품 갤러리 및 피드백' },
+    { rowNumber: 3, timeLabel: '12/05 09:12', respondent: '순천매산고 김지훈', rawTools: 'ChatGPT & 구글 설문/폼', tools: ['ChatGPT', '구글 설문/폼'], situation: '수업: 비문학 독해 수행평가 질문 생성 및 자기평가 루브릭', details: '학생들이 지문을 읽고 AI에게 핵심 질문을 던지며 오개념을 스스로 점검하고 구글 폼으로 성찰 일지를 제출함.', usageStatus: '매주 2~3회 꾸준히 활용 중', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['ChatGPT', '구글 설문/폼', '수행평가', '독해', '질문생성', '자기평가'], clusterId: 'genai', clusterName: '생성형 AI·개별화 학습', summary: 'ChatGPT & 구글 폼 활용 · 비문학 독해 수행평가 질문 생성 및 자기평가 성찰' },
+    { rowNumber: 4, timeLabel: '12/05 09:18', respondent: '여수고 박서연', rawTools: '캔바 & 패들렛', tools: ['캔바', '패들렛'], situation: '수업: 사회 탐구 카드뉴스 제작 및 동료 평가 전시회', details: '모둠별로 지역 사회 문제 해결 카드뉴스를 캔바로 제작해 패들렛에 올리고 서로 좋아요와 피드백 댓글을 남김.', usageStatus: '항상 사용하고 있음. 교사 인증 무료계정 활용', usageTier: 'high', resourceLink: 'https://www.canva.com', hasLink: true, keywords: ['캔바', '패들렛', '카드뉴스', '모둠활동', '동료평가', '전시회'], clusterId: 'creative', clusterName: '시각·멀티미디어 창작', summary: '캔바 & 패들렛 활용 · 사회 탐구 카드뉴스 제작 및 동료 평가 전시' },
+    { rowNumber: 5, timeLabel: '12/05 09:24', respondent: '나주고 최순화', rawTools: '구글 스프레드시트 & 알지오매스', tools: ['구글 스프레드시트', '알지오매스'], situation: '수업: 과학·수학 실험 데이터 실시간 공동 수집 및 그래프 해석', details: '모둠별 실험 측정값을 하나의 구글 스프레드시트에 동시에 입력하고, 자동 생성된 추세선과 그래프를 비교 토론함.', usageStatus: '항상 사용하고 있음', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['구글 스프레드시트', '알지오매스', '실험데이터', '공동수집', '그래프', '추세선'], clusterId: 'data', clusterName: '데이터·탐구·시뮬레이션', summary: '구글 스프레드시트 & 알지오매스 · 실험 데이터 실시간 공동 수집 및 그래프 해석' },
+    { rowNumber: 6, timeLabel: '12/05 09:31', respondent: '목포홍일고 이도현', rawTools: '카훗 & 퀴지즈', tools: ['카훗', '퀴지즈'], situation: '수업: 단원 마무리 형성평가 및 오개념 즉시 교정', details: '수업 마지막 10분간 퀴지즈 실시간 게임으로 핵심 개념 성취도를 확인하고 오답률이 높은 문항을 바로 재설명함.', usageStatus: '매 단원마다 활용 중', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['카훗', '퀴지즈', '형성평가', '오개념', '실시간퀴즈', '피드백'], clusterId: 'feedback', clusterName: '형성평가·실시간 피드백', summary: '카훗 & 퀴지즈 활용 · 단원 마무리 형성평가 및 오개념 즉시 교정' },
+    { rowNumber: 7, timeLabel: '12/05 09:37', respondent: '광양백운고 정은주', rawTools: 'Gemini & NotebookLM', tools: ['Gemini', 'NotebookLM'], situation: '수업: 영어 에세이 초안 피드백 및 어휘 수준별 학습지 제작', details: '학생 수준별 읽기 자료를 Gemini로 재구성하고, 에세이 작성 후 문법·논리 구조 피드백 프롬프트를 제공해 자기주도 퇴고를 유도함.', usageStatus: '유료구독 중이며 매일 활용함', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['Gemini', 'NotebookLM', '에세이', '수준별학습', '피드백', '퇴고'], clusterId: 'genai', clusterName: '생성형 AI·개별화 학습', summary: 'Gemini & NotebookLM 활용 · 영어 에세이 피드백 및 수준별 학습지 제작' },
+    { rowNumber: 8, timeLabel: '12/05 09:42', respondent: '강진고 선인영', rawTools: '패들렛 & 멘티미터', tools: ['패들렛', '멘티미터'], situation: '수업: 과학 탐구 가설 설정 워드클라우드 브레인스토밍', details: '수업 도입 단계에서 멘티미터로 학생들의 사전 개념 키워드를 실시간 시각화한 뒤 패들렛에 가설을 공유함.', usageStatus: '자주 활용하고 있음', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['패들렛', '멘티미터', '가설설정', '브레인스토밍', '시각화', '공유'], clusterId: 'collaboration', clusterName: '프로젝트·협업 갤러리', summary: '패들렛 & 멘티미터 활용 · 과학 탐구 가설 설정 브레인스토밍' },
+    { rowNumber: 9, timeLabel: '12/05 09:48', respondent: '해남고 오민석', rawTools: '노션 & 구글 클래스룸', tools: ['노션', '구글 클래스룸'], situation: '수업: 한 학기 프로젝트 포트폴리오 아카이빙 및 세특 기초자료 관리', details: '학생별 수행 과정을 노션 템플릿에 누적 기록하게 하고 교사가 주간 코멘트를 달아 과정중심평가 근거로 활용함.', usageStatus: '항상 사용하고 있음', usageTier: 'high', resourceLink: '', hasLink: false, keywords: ['노션', '구글 클래스룸', '포트폴리오', '아카이빙', '과정중심평가', '세특'], clusterId: 'workflow', clusterName: '수업 설계·학급경영 자동화', summary: '노션 & 클래스룸 활용 · 프로젝트 포트폴리오 아카이빙 및 과정중심평가' },
+    { rowNumber: 10, timeLabel: '12/05 09:55', respondent: '영암고 한수진', rawTools: '미리캔버스 & Suno', tools: ['미리캔버스', 'Suno/음악AI'], situation: '수업: 역사 인물 스토리텔링 포스터 및 주제곡 제작 프로젝트', details: '역사 인물의 핵심 업적을 조사해 미리캔버스 포스터를 만들고, Suno로 인물 테마곡을 제작해 발표회를 진행함.', usageStatus: '종종 프로젝트 수업에서 활용 중', usageTier: 'medium', resourceLink: '', hasLink: false, keywords: ['미리캔버스', 'Suno/음악AI', '스토리텔링', '포스터', '주제곡', '발표회'], clusterId: 'creative', clusterName: '시각·멀티미디어 창작', summary: '미리캔버스 & Suno 활용 · 역사 인물 포스터 및 테마곡 제작 발표' }
+  ];
+
+  function buildDemoPayload(cases) {
+    const total = cases.length;
+    const schools = new Set(cases.map(c => c.respondent.split(' ')[0]));
+    const toolMap = {};
+    const kwMap = {};
+    const clMap = {};
+    DEMO_CLUSTERS.forEach(c => clMap[c.id] = 0);
+    let highCnt = 0, linkCnt = 0;
+
+    const kwCasesMap = {};
+    cases.forEach(c => {
+      if (c.usageTier === 'high') highCnt++;
+      if (c.hasLink) linkCnt++;
+      clMap[c.clusterId] = (clMap[c.clusterId] || 0) + 1;
+      c.tools.forEach(t => toolMap[t] = (toolMap[t] || 0) + 1);
+      c.keywords.forEach(k => {
+        kwMap[k] = (kwMap[k] || 0) + 1;
+        if (!kwCasesMap[k]) kwCasesMap[k] = [];
+        kwCasesMap[k].push(c);
+      });
+    });
+
+    const topTools = Object.entries(toolMap).sort((a,b) => b[1]-a[1]).map(([name, count]) => ({ name, count, share: Math.round(count/total*100) }));
+    const wordCloud = Object.entries(kwMap).sort((a,b) => b[1]-a[1]).map(([word, count]) => ({ word, count }));
+    const mainstream = new Set(wordCloud.slice(0, 5).map(w => w.word));
+    const edgeCaseKeywords = Object.entries(kwCasesMap)
+      .filter(([w, list]) => !mainstream.has(w) && list.length === 1)
+      .map(([w, list]) => {
+        const s = list[0];
+        return {
+          word: w,
+          count: list.length,
+          rarityPct: Math.max(1, Math.round(list.length / total * 100)),
+          sampleRespondent: s.respondent,
+          sampleTools: s.rawTools,
+          sampleCluster: s.clusterName,
+          sampleSummary: s.summary,
+          sampleLink: s.resourceLink
+        };
+      })
+      .slice(0, 12);
+    const clusterStats = DEMO_CLUSTERS.map(c => {
+      const members = cases.filter(x => x.clusterId === c.id);
+      const localKw = {};
+      members.forEach(m => m.keywords.forEach(k => localKw[k] = (localKw[k] || 0) + 1));
+      return {
+        ...c,
+        count: clMap[c.id],
+        share: total ? Math.round(clMap[c.id] / total * 100) : 0,
+        topKeywords: Object.entries(localKw).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])
+      };
+    }).sort((a,b) => b.count - a.count);
+
+    const highRate = total ? Math.round(highCnt / total * 100) : 0;
+    const linkRate = total ? Math.round(linkCnt / total * 100) : 0;
+
+    return {
+      spreadsheetTitle: 'AI·디지털 수업 긍정적 사례 설문조사',
+      spreadsheetUrl: 'https://drive.google.com/drive/folders/17l6Bjmm7gv9846JIprYj1rnhFNVWWkz2',
+      liveVersion: String(total),
+      geminiEnabled: false,
+      updatedAt: '2026-12-05 09:55:00 (프리뷰)',
+      clustersMeta: DEMO_CLUSTERS,
+      cases: cases.slice().reverse(),
+      stats: {
+        totalResponses: total,
+        uniqueSchools: schools.size,
+        uniqueTools: topTools.length,
+        highUsageCount: highCnt,
+        highUsageRate: highRate,
+        linkCount: linkCnt,
+        linkShareRate: linkRate,
+        topTools: topTools.slice(0, 10),
+        wordCloud: wordCloud,
+        edgeCaseKeywords: edgeCaseKeywords,
+        clusterStats: clusterStats,
+        timeline: cases.map((c, idx) => ({ label: c.timeLabel.slice(6), count: 1, cumulative: idx + 1 })),
+        executiveSummary: {
+          headline: `현재 ${schools.size}개 학교에서 총 ${total}건의 수업 사례가 공유되었으며, '${clusterStats[0].name}'(${clusterStats[0].share}%) 중심의 활용이 가장 두드러집니다.`,
+          bullets: [
+            `가장 활발히 활용되는 도구는 ${topTools[0]?.name} · ${topTools[1]?.name}이며, 전체 사례의 ${highRate}%가 현재도 꾸준히 지속 활용 중입니다.`,
+            `핵심 반복 키워드는 [${wordCloud.slice(0,5).map(w=>w.word).join(', ')}] 순으로 나타나며, 학생 참여·피드백·산출물 공유에 집중되어 있습니다.`,
+            `실제 수업 자료 링크가 함께 공유된 사례는 ${linkRate}%로, 현장 교사 간 즉시 수업 벤치마킹이 가능합니다.`
+          ],
+          highlights: cases.slice(0, 3).map(c => ({
+            respondent: c.respondent,
+            tools: c.tools.join(', '),
+            clusterName: c.clusterName,
+            summary: c.summary,
+            resourceLink: c.resourceLink
+          }))
+        }
+      }
+    };
+  }
+
+  window.__LOCAL_CASES__ = [...INITIAL_CASES];
+  window.__LOCAL_DEMO_DATA__ = buildDemoPayload(window.__LOCAL_CASES__);
+  window.__LOCAL_DEMO_SUBMIT__ = function(payload) {
+    const combined = (payload.tools + ' ' + payload.situation + ' ' + payload.details).toLowerCase();
+    let best = DEMO_CLUSTERS[0];
+    let bestScore = -1;
+    DEMO_CLUSTERS.forEach(c => {
+      let sc = 0;
+      c.keywords.forEach(k => { if (combined.includes(k)) sc++; });
+      if (sc > bestScore) { bestScore = sc; best = c; }
+    });
+    const kws = payload.tools.split(/[&,]/).map(s => s.trim()).filter(Boolean);
+    kws.push(...payload.situation.replace(/^수업:\s*/,'').split(/\s+/).filter(w => w.length >= 2).slice(0, 3));
+    const newCase = {
+      rowNumber: window.__LOCAL_CASES__.length + 2,
+      timeLabel: '방금 전',
+      respondent: payload.respondent,
+      rawTools: payload.tools,
+      tools: payload.tools.split(/[&,]/).map(s => s.trim()).filter(Boolean),
+      situation: payload.situation,
+      details: payload.details,
+      usageStatus: payload.status,
+      usageTier: /항상|매일|꾸준|자주/.test(payload.status) ? 'high' : 'medium',
+      resourceLink: payload.link,
+      hasLink: /^https?:\/\//i.test(payload.link || ''),
+      keywords: Array.from(new Set(kws)).slice(0, 6),
+      clusterId: best.id,
+      clusterName: best.name,
+      summary: `${payload.tools} 활용 · ${payload.situation || payload.details}`.slice(0, 68)
+    };
+    window.__LOCAL_CASES__.push(newCase);
+    window.__LOCAL_DEMO_DATA__ = buildDemoPayload(window.__LOCAL_CASES__);
+    appData = window.__LOCAL_DEMO_DATA__;
+    renderAll();
+    showToast('✅ [프리뷰] 새 사례가 등록되어 대시보드와 워드클라우드가 즉시 갱신되었습니다!');
+  };
+</script>
+
+<script>
+  let appData = null;
+  let currentView = 'overview';
+  let selectedKeyword = '';
+  let rightChartMode = 'cluster';
+  let autoPollEnabled = true;
+  let pollTimer = null;
+  let lastVersion = '';
+  let currentTheme = 'light';
+  let selectedSheetName = '';
+  let selectedGrade = 'all';
+  let selectedClass = 'all';
+  const chartRegistry = {};
+  const LAYOUT_STORAGE_KEY = 'ai_class_insights_card_order_v1';
+  let defaultCardOrder = [];
+
+  const WC_PALETTE_LIGHT = ['#2563EB', '#4F46E5', '#0EA5E9', '#7C3AED', '#059669', '#D97706', '#DB2777', '#334155'];
+  const WC_PALETTE_DARK  = ['#60A5FA', '#818CF8', '#38BDF8', '#A78BFA', '#34D399', '#FBBF24', '#F472B6', '#E2E8F0'];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initNavPill();
+    initCardTilt();
+    initCardDragAndDrop();
+    fetchDashboardData(true);
+    startAutoPoll();
+    runEntranceMotion();
+  });
+
+  /* =====================================================================
+     Theme (Light / Dark Liquid Glass)
+     ===================================================================== */
+  function initTheme() {
+    try {
+      const saved = localStorage.getItem('ai_class_insights_theme');
+      if (saved === 'dark' || saved === 'light') currentTheme = saved;
+    } catch (e) {}
+    applyTheme(currentTheme, false);
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme === 'light' ? 'dark' : 'light', true);
+  }
+
+  function applyTheme(mode, reRender) {
+    currentTheme = mode;
+    document.documentElement.setAttribute('data-theme', mode);
+    try { localStorage.setItem('ai_class_insights_theme', mode); } catch (e) {}
+    const btnLight = document.getElementById('btnThemeLight');
+    const btnDark = document.getElementById('btnThemeDark');
+    if (btnLight) btnLight.classList.toggle('active', mode === 'light');
+    if (btnDark) btnDark.classList.toggle('active', mode === 'dark');
+    if (reRender && appData) {
+      renderAll();
+      showToast(mode === 'dark' ? '🌙 다크모드로 전환되었습니다.' : '☀️ 화이트모드로 전환되었습니다.');
+    }
+  }
+
+  /* =====================================================================
+     Liquid Pill Tab Navigation (GSAP Elastic Stretch)
+     ===================================================================== */
+  function initNavPill() {
+    const place = () => {
+      const activeBtn = document.querySelector('#navTabs button.active');
+      const pill = document.getElementById('navPill');
+      if (!activeBtn || !pill) return;
+      if (window.gsap) {
+        gsap.set(pill, { x: activeBtn.offsetLeft, width: activeBtn.offsetWidth, scaleY: 1 });
+      } else {
+        pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+        pill.style.width = activeBtn.offsetWidth + 'px';
+      }
+    };
+    setTimeout(place, 50);
+    window.addEventListener('resize', place);
+  }
+
+  function switchView(viewName) {
+    if (viewName === currentView) return;
+    const prevBtn = document.querySelector('#navTabs button.active');
+    const nextBtn = document.querySelector(`#navTabs button[data-view="${viewName}"]`);
+    const pill = document.getElementById('navPill');
+
+    currentView = viewName;
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById('view-' + viewName);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('#navTabs button').forEach(b => b.classList.toggle('active', b === nextBtn));
+
+    if (prevBtn && nextBtn && pill && window.gsap) {
+      const left = Math.min(prevBtn.offsetLeft, nextBtn.offsetLeft);
+      const right = Math.max(prevBtn.offsetLeft + prevBtn.offsetWidth, nextBtn.offsetLeft + nextBtn.offsetWidth);
+      gsap.timeline({ defaults: { overwrite: 'auto' } })
+        .to(pill, { x: left, width: right - left, scaleY: 0.86, duration: 0.16, ease: 'power2.in' })
+        .to(pill, { x: nextBtn.offsetLeft, width: nextBtn.offsetWidth, scaleY: 1, duration: 0.55, ease: 'elastic.out(1, 0.62)' });
+    }
+
+    const headings = {
+      overview: 'AI·디지털 수업 사례 Insights',
+      wordcloud: '구름형 키워드 워드 클라우드',
+      edgecases: '엣지케이스 & 숨은 수업 꿀팁',
+      clusters: '수업 사례 의미 군집 분석',
+      cases: '전체 응답 사례 탐색기'
+    };
+    document.getElementById('pageHeading').textContent = headings[viewName] || 'AI·디지털 수업 사례 Insights';
+
+    if (target && window.gsap) {
+      gsap.fromTo(target, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' });
+    }
+    if (appData) renderAll();
+  }
+
+  /* =====================================================================
+     3D Pointer Tilt + Glass Spotlight + Entrance Motion
+     ===================================================================== */
+  function initCardTilt() {
+    document.querySelectorAll('.card').forEach(card => {
+      const maxTilt = Number(card.dataset.tilt || 0);
+      card.addEventListener('pointermove', (e) => {
+        const b = card.getBoundingClientRect();
+        const x = e.clientX - b.left;
+        const y = e.clientY - b.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        if (window.gsap && maxTilt > 0 && !card.classList.contains('dragging')) {
+          gsap.to(card, {
+            rotationX: (0.5 - y / b.height) * maxTilt,
+            rotationY: (x / b.width - 0.5) * maxTilt,
+            transformPerspective: 1000,
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        if (window.gsap && maxTilt > 0) {
+          gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
+        }
+      });
+    });
+  }
+
+  function runEntranceMotion() {
+    if (!window.gsap) return;
+    gsap.from('#pageToolbar', { y: -12, opacity: 0, duration: 0.55, ease: 'power3.out' });
+    gsap.from('#overviewBoard > .card', {
+      y: 26, opacity: 0, scale: 0.98, duration: 0.65, stagger: 0.05, ease: 'power3.out', clearProps: 'transform'
+    });
+  }
+
+  /* =====================================================================
+     Drag & Drop Card Reordering (localStorage Persistence)
+     ===================================================================== */
+  function initCardDragAndDrop() {
+    const board = document.getElementById('overviewBoard');
+    if (!board) return;
+    const cards = Array.from(board.querySelectorAll(':scope > article.card[data-card-id]'));
+    defaultCardOrder = cards.map(c => c.dataset.cardId);
+
+    // 저장된 순서 복원
+    try {
+      const saved = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) {
+        const map = new Map(cards.map(c => [c.dataset.cardId, c]));
+        const ordered = [];
+        saved.forEach(id => { if (map.has(id)) { ordered.push(map.get(id)); map.delete(id); } });
+        map.forEach(c => ordered.push(c));
+        ordered.forEach(c => board.appendChild(c));
+        updateResetLayoutBtn();
+      }
+    } catch (e) {}
+
+    let dragged = null;
+
+    cards.forEach(card => {
+      card.addEventListener('dragstart', (e) => {
+        dragged = card;
+        card.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', card.dataset.cardId);
+        }
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        board.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+        dragged = null;
+      });
+      card.addEventListener('dragover', (e) => {
+        if (!dragged || dragged === card) return;
+        e.preventDefault();
+        card.classList.add('drag-over');
+      });
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drag-over');
+      });
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        card.classList.remove('drag-over');
+        if (!dragged || dragged === card) return;
+        const all = Array.from(board.querySelectorAll(':scope > article.card[data-card-id]'));
+        const fromIdx = all.indexOf(dragged);
+        const toIdx = all.indexOf(card);
+        if (fromIdx < toIdx) card.after(dragged);
+        else card.before(dragged);
+        persistCardOrder();
+        showToast('카드 배치가 변경되었습니다.');
+      });
+    });
+  }
+
+  function persistCardOrder() {
+    const board = document.getElementById('overviewBoard');
+    const order = Array.from(board.querySelectorAll(':scope > article.card[data-card-id]')).map(c => c.dataset.cardId);
+    try { localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(order)); } catch (e) {}
+    updateResetLayoutBtn();
+  }
+
+  function updateResetLayoutBtn() {
+    const board = document.getElementById('overviewBoard');
+    const order = Array.from(board.querySelectorAll(':scope > article.card[data-card-id]')).map(c => c.dataset.cardId);
+    const isCustom = order.some((id, idx) => defaultCardOrder[idx] !== id);
+    document.getElementById('resetLayoutBtn').style.display = isCustom ? 'inline-flex' : 'none';
+  }
+
+  function resetCardOrder() {
+    const board = document.getElementById('overviewBoard');
+    const map = new Map(Array.from(board.querySelectorAll(':scope > article.card[data-card-id]')).map(c => [c.dataset.cardId, c]));
+    defaultCardOrder.forEach(id => { if (map.has(id)) board.appendChild(map.get(id)); });
+    try { localStorage.removeItem(LAYOUT_STORAGE_KEY); } catch (e) {}
+    updateResetLayoutBtn();
+    showToast('기본 카드 레이아웃으로 복원되었습니다.');
+  }
+
+  /* =====================================================================
+     Real-time 5s Version Polling
+     ===================================================================== */
+  function startAutoPoll() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (!autoPollEnabled) return;
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.version && res.version !== lastVersion) {
+            if (lastVersion !== '') {
+              document.getElementById('newArrivalDot').style.display = 'block';
+              showToast('🔔 새로운 설문 응답이 감지되어 실시간 반영합니다.');
+            }
+            fetchDashboardData(false);
+          }
+        })
+        .getLiveVersion();
+    }, 5000);
+  }
+
+  function toggleAutoPoll() {
+    autoPollEnabled = !autoPollEnabled;
+    document.getElementById('liveStatusText').textContent = autoPollEnabled ? '실시간 연동 (5초)' : '일시 정지됨';
+    showToast(autoPollEnabled ? '실시간 5초 자동 동기화가 켜졌습니다.' : '실시간 자동 동기화를 일시 정지했습니다.');
+  }
+
+  function manualRefresh() {
+    document.getElementById('newArrivalDot').style.display = 'none';
+    fetchDashboardData(true);
+  }
+
+  function fetchDashboardData(showNotify) {
+    const reqOpts = {
+      sheetName: selectedSheetName || '',
+      grade: selectedGrade || 'all',
+      classNum: selectedClass || 'all'
+    };
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler((data) => {
+          appData = data;
+          lastVersion = data.liveVersion || '';
+          selectedSheetName = data.activeSheetName || selectedSheetName;
+          document.getElementById('lastUpdatedLabel').textContent = '최종 동기화: ' + (data.updatedAt || '');
+          populateScopeDropdowns(data);
+          populateClusterDropdown(data.clustersMeta || []);
+          renderAll();
+          if (showNotify) showToast('최신 데이터를 불러왔습니다.');
+        })
+        .withFailureHandler((err) => {
+          showToast('데이터 로드 오류: ' + (err && err.message ? err.message : err));
+        })
+        .getDashboardData(reqOpts);
+    } else if (window.__LOCAL_DEMO_DATA__) {
+      appData = window.__LOCAL_DEMO_DATA__;
+      document.getElementById('lastUpdatedLabel').textContent = '최종 동기화: ' + (appData.updatedAt || '');
+      populateScopeDropdowns(appData);
+      populateClusterDropdown(appData.clustersMeta || []);
+      renderAll();
+    }
+  }
+
+  function populateScopeDropdowns(data) {
+    // 1. 과목/연수 드롭다운
+    const cSel = document.getElementById('courseSheetFilter');
+    const courses = data.availableCourses || [];
+    if (cSel) {
+      if (courses.length > 1) {
+        cSel.innerHTML = courses.map(c => `<option value="${escapeAttr(c.sheetName)}">${escapeHtml(c.courseName)}</option>`).join('');
+        cSel.value = data.activeSheetName || courses[0].sheetName;
+        cSel.style.display = 'inline-flex';
+      } else {
+        cSel.style.display = 'none';
+      }
+    }
+
+    // 2. 학년 / 반 드롭다운 (설문에 학년/반 구분이 있을 때 자동 활성화)
+    const gSel = document.getElementById('gradeFilter');
+    const clSel = document.getElementById('classFilter');
+    const grades = data.availableGrades || [];
+    const classes = data.availableClasses || [];
+    if (gSel && clSel) {
+      if (data.hasGradeClass || grades.length > 0 || classes.length > 0) {
+        gSel.innerHTML = '<option value="all">전체 학년</option>' + grades.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join('');
+        gSel.value = selectedGrade;
+        gSel.style.display = grades.length ? 'inline-flex' : 'none';
+
+        clSel.innerHTML = '<option value="all">전체 반</option>' + classes.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+        clSel.value = selectedClass;
+        clSel.style.display = classes.length ? 'inline-flex' : 'none';
+      } else {
+        gSel.style.display = 'none';
+        clSel.style.display = 'none';
+      }
+    }
+  }
+
+  function onScopeChange() {
+    const cSel = document.getElementById('courseSheetFilter');
+    const gSel = document.getElementById('gradeFilter');
+    const clSel = document.getElementById('classFilter');
+    if (cSel && cSel.style.display !== 'none') selectedSheetName = cSel.value;
+    if (gSel) selectedGrade = gSel.value || 'all';
+    if (clSel) selectedClass = clSel.value || 'all';
+    fetchDashboardData(true);
+  }
+
+  function toggleGradeClassInputs() {
+    const chk = document.getElementById('fbUseGradeClass');
+    document.getElementById('fbGradeClassBox').style.display = chk && chk.checked ? 'grid' : 'none';
+  }
+
+  function handleCreateCourseForm(e) {
+    e.preventDefault();
+    const courseName = document.getElementById('fbCourseName').value.trim();
+    const surveyTitle = document.getElementById('fbSurveyTitle').value.trim();
+    const useGradeClass = document.getElementById('fbUseGradeClass').checked;
+    const grades = document.getElementById('fbGrades').value.split(',').map(s => s.trim()).filter(Boolean);
+    const classes = document.getElementById('fbClasses').value.split(',').map(s => s.trim()).filter(Boolean);
+
+    // 요구사항 3: 학년/반 구분이 없는 경우 반드시 사용자에게 재확인
+    let confirmedNoGradeClass = false;
+    if (!useGradeClass) {
+      const ok = window.confirm('현재 설문에 학년/반 구분이 포함되어 있지 않습니다.\n학년/반 구분 없이 전체 통합 설문으로 생성하시겠습니까?');
+      if (!ok) return;
+      confirmedNoGradeClass = true;
+    }
+
+    const btn = document.getElementById('fbSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = '구글 폼 생성 중...';
+
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.disabled = false;
+          btn.textContent = '구글 폼 생성 및 시트 연동';
+          const box = document.getElementById('fbCreatedResult');
+          if (res.status === 'CREATED') {
+            box.innerHTML = `<strong>✅ '${escapeHtml(res.form.courseName)}' 구글 폼 생성 완료!</strong><br>
+              응답 링크: <a href="${escapeAttr(res.form.responderUrl)}" target="_blank" rel="noopener">${escapeHtml(res.form.responderUrl)}</a><br>
+              생성된 학년/반 시트 탭: ${(res.createdTabs || []).length}개`;
+            box.style.display = 'block';
+            selectedSheetName = res.form.sheetName;
+            fetchDashboardData(false);
+          } else {
+            box.textContent = res.message || '이미 존재하는 과목/연수입니다.';
+            box.style.display = 'block';
+          }
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = '구글 폼 생성 및 시트 연동';
+          showToast('폼 생성 오류: ' + (err && err.message ? err.message : err));
+        })
+        .createCourseFormAndSync({
+          courseName, surveyTitle, useGradeClass, confirmedNoGradeClass, grades, classes
+        });
+    } else {
+      btn.disabled = false;
+      btn.textContent = '구글 폼 생성 및 시트 연동';
+      showToast('Google Apps Script 배포 환경에서 새 구글 폼과 학년/반 시트 탭이 자동 생성됩니다.');
+    }
+  }
+
+  function populateClusterDropdown(clusters) {
+    const sel = document.getElementById('clusterFilter');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="all">전체 군집</option>';
+    clusters.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name;
+      sel.appendChild(opt);
+    });
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function getFilteredCases() {
+    if (!appData) return [];
+    const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+    const clusterVal = document.getElementById('clusterFilter').value;
+    const tierVal = document.getElementById('tierFilter').value;
+
+    return (appData.cases || []).filter(item => {
+      if (clusterVal !== 'all' && item.clusterId !== clusterVal) return false;
+      if (tierVal !== 'all' && item.usageTier !== tierVal) return false;
+      if (selectedKeyword) {
+        const kwLower = selectedKeyword.toLowerCase();
+        const hay = [item.rawTools, item.situation, item.details, ...(item.keywords || []), ...(item.tools || [])].join(' ').toLowerCase();
+        if (!hay.includes(kwLower)) return false;
+      }
+      if (q) {
+        const fullHay = [item.respondent, item.rawTools, item.situation, item.details, item.usageStatus, item.clusterName, ...(item.keywords || [])].join(' ').toLowerCase();
+        if (!fullHay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function applyFilters() {
+    updateFilterChipBar();
+    renderFilteredFeeds();
+    renderWordClouds();
+    renderEdgeCases();
+  }
+
+  function resetAllFilters() {
+    document.getElementById('globalSearch').value = '';
+    document.getElementById('clusterFilter').value = 'all';
+    document.getElementById('tierFilter').value = 'all';
+    selectedKeyword = '';
+    applyFilters();
+  }
+
+  function toggleKeywordFilter(word) {
+    selectedKeyword = (selectedKeyword === word) ? '' : word;
+    applyFilters();
+    if (selectedKeyword) {
+      showToast(`'#${selectedKeyword}' 키워드 포함 사례만 필터링했습니다.`);
+    }
+  }
+
+  function selectClusterFilter(clusterId) {
+    const sel = document.getElementById('clusterFilter');
+    sel.value = (sel.value === clusterId) ? 'all' : clusterId;
+    applyFilters();
+  }
+
+  function updateFilterChipBar() {
+    const q = (document.getElementById('globalSearch').value || '').trim();
+    const clusterVal = document.getElementById('clusterFilter').value;
+    const tierVal = document.getElementById('tierFilter').value;
+    const hasFilter = Boolean(q || clusterVal !== 'all' || tierVal !== 'all' || selectedKeyword);
+
+    document.getElementById('resetFilterBtn').style.display = hasFilter ? 'inline-flex' : 'none';
+    const bar = document.getElementById('activeFilterChipBar');
+    if (!hasFilter) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+
+    const chips = [];
+    if (selectedKeyword) chips.push(`<span class="delta-badge delta-blue">키워드: #${escapeHtml(selectedKeyword)} <button onclick="toggleKeywordFilter('${escapeAttr(selectedKeyword)}')" style="border:none;background:none;cursor:pointer;color:inherit;font-weight:800;">✕</button></span>`);
+    if (clusterVal !== 'all') {
+      const cl = (appData.clustersMeta || []).find(c => c.id === clusterVal);
+      chips.push(`<span class="delta-badge delta-blue">군집: ${escapeHtml(cl ? cl.name : clusterVal)} <button onclick="selectClusterFilter('${escapeAttr(clusterVal)}')" style="border:none;background:none;cursor:pointer;color:inherit;font-weight:800;">✕</button></span>`);
+    }
+    if (tierVal !== 'all') chips.push(`<span class="delta-badge delta-up">활용도: ${tierVal === 'high' ? '꾸준히 활용' : '간헐적'}</span>`);
+    if (q) chips.push(`<span class="chip">검색: "${escapeHtml(q)}"</span>`);
+
+    bar.innerHTML = `<span style="font-size:12px;color:var(--text-muted);font-weight:700;">적용된 필터:</span>` + chips.join('');
+    bar.style.display = 'flex';
+  }
+
+  function renderAll() {
+    if (!appData) return;
+    renderKPIs();
+    renderExecutiveSummary();
+    renderWordClouds();
+    renderEdgeCases();
+    renderRightBarChart();
+    renderTimelineAreaChart();
+    renderClusterDonutChart();
+    renderClusterCards();
+    renderClusterDetailedBoard();
+    renderFilteredFeeds();
+    updateFilterChipBar();
+  }
+
+  /* =====================================================================
+     KPI Cards & Sparklines
+     ===================================================================== */
+  function renderKPIs() {
+    const s = appData.stats;
+    const edgeList = s.edgeCaseKeywords || [];
+
+    document.getElementById('kpiTotal').textContent = s.totalResponses + '건';
+    document.getElementById('kpiTotalDelta').textContent = '실시간 누적';
+    document.getElementById('kpiModeBadge').textContent = appData.geminiEnabled ? 'Gemini AI' : '실시간 NLP';
+
+    document.getElementById('kpiTools').textContent = s.uniqueTools + '종';
+    document.getElementById('kpiTopToolLabel').textContent = s.topTools[0] ? `1위 ${s.topTools[0].name}` : '-';
+    document.getElementById('kpiSchoolsDelta').textContent = s.topTools[0] ? `${s.topTools[0].count}회 언급` : '집계 중';
+
+    document.getElementById('kpiHighRate').textContent = s.highUsageRate + '%';
+    document.getElementById('kpiHighCountLabel').textContent = `${s.highUsageCount}명 꾸준히`;
+    document.getElementById('kpiHighDelta').textContent = s.highUsageRate >= 70 ? '높은 안착률' : '확산 중';
+
+    document.getElementById('kpiEdgeCount').textContent = edgeList.length + '개';
+    document.getElementById('kpiLinkCountLabel').textContent = `${s.linkCount}건 자료 첨부`;
+    document.getElementById('kpiLinkRateBadge').textContent = `링크 ${s.linkShareRate}%`;
+
+    const cumSeries = (s.timeline || []).map(p => p.cumulative);
+    const cntSeries = (s.timeline || []).map(p => p.count);
+    renderSparkline('sparkTotal', cumSeries.length > 1 ? cumSeries : [0, 1, 2, 4, 6, Math.max(1, s.totalResponses)], '#2563EB');
+    renderSparkline('sparkTools', cntSeries.length > 1 ? cntSeries.map((v, i) => v + i + 1) : [1, 2, 3, 4, 6, Math.max(1, s.uniqueTools)], '#6366F1');
+    renderSparkline('sparkHigh', [65, 70, 76, 74, 82, Math.max(50, s.highUsageRate)], '#10B981');
+    renderSparkline('sparkLinks', [2, 4, 5, 7, 9, Math.max(2, edgeList.length)], '#EC4899');
+  }
+
+  function renderSparkline(canvasId, series, color) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    if (chartRegistry[canvasId]) chartRegistry[canvasId].destroy();
+
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 52);
+    grad.addColorStop(0, hexToRgba(color, 0.28));
+    grad.addColorStop(1, hexToRgba(color, 0.0));
+    const baseline = series.map((v, i) => Math.max(0, Math.round(v * 0.72 + (i % 2 === 0 ? 1 : -1))));
+
+    chartRegistry[canvasId] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: series.map((_, i) => i + 1),
+        datasets: [
+          { data: baseline, borderColor: currentTheme === 'dark' ? 'rgba(255,255,255,0.22)' : 'rgba(100,116,139,0.32)', borderWidth: 1.4, pointRadius: 0, tension: 0.42, fill: false },
+          { data: series, borderColor: color, borderWidth: 2.2, pointRadius: 0, tension: 0.42, fill: true, backgroundColor: grad }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: { x: { display: false }, y: { display: false, beginAtZero: true } },
+        animation: { duration: 450 }
+      }
+    });
+  }
+
+  /* =====================================================================
+     Executive Summary
+     ===================================================================== */
+  function renderExecutiveSummary() {
+    const sum = appData.stats.executiveSummary || {};
+    document.getElementById('analysisEngineTag').textContent = appData.geminiEnabled ? '✨ Gemini AI 실시간 핵심 요약' : '⚡ 실시간 NLP 핵심 요약';
+    document.getElementById('summaryHeadline').textContent = sum.headline || '';
+    document.getElementById('summaryBullets').innerHTML = (sum.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join('');
+    document.getElementById('summaryHighlights').innerHTML = (sum.highlights || []).map(h => `
+      <div class="highlight-item">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+          <strong style="color:var(--text-primary);">${escapeHtml(h.respondent)}</strong>
+          <span class="delta-badge delta-blue">${escapeHtml(h.clusterName)}</span>
+        </div>
+        <div style="color:var(--text-secondary); line-height:1.45; margin-bottom:6px;">${escapeHtml(h.summary)}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
+          <span style="color:var(--cat-1); font-weight:700;">${escapeHtml(h.tools)}</span>
+          ${h.resourceLink ? `<a href="${escapeAttr(h.resourceLink)}" target="_blank" rel="noopener" style="color:var(--cat-2); font-weight:700; text-decoration:none;">자료 보기 ↗</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* =====================================================================
+     True Cloud-Shaped Word Cloud (Archimedean Spiral + Cloud Mask)
+     ===================================================================== */
+  function isInsideCloudMask(cx, cy, halfW, halfH, W, H) {
+    // 5개 원형/타원 로브로 구성된 부드러운 구름 실루엣 내부 판정
+    const lobes = [
+      { x: W * 0.50, y: H * 0.44, rx: W * 0.24, ry: H * 0.34 }, // 중앙 상단 봉우리
+      { x: W * 0.31, y: H * 0.51, rx: W * 0.19, ry: H * 0.27 }, // 좌측 상단 봉우리
+      { x: W * 0.69, y: H * 0.51, rx: W * 0.19, ry: H * 0.27 }, // 우측 상단 봉우리
+      { x: W * 0.20, y: H * 0.66, rx: W * 0.16, ry: H * 0.21 }, // 좌측 하단
+      { x: W * 0.80, y: H * 0.66, rx: W * 0.16, ry: H * 0.21 }, // 우측 하단
+      { x: W * 0.50, y: H * 0.68, rx: W * 0.34, ry: H * 0.20 }  // 하단 베이스
+    ];
+    // 단어의 4개 모서리와 중심이 구름 내부에 있는지 확인
+    const pts = [
+      [cx, cy],
+      [cx - halfW * 0.82, cy - halfH * 0.72],
+      [cx + halfW * 0.82, cy - halfH * 0.72],
+      [cx - halfW * 0.82, cy + halfH * 0.72],
+      [cx + halfW * 0.82, cy + halfH * 0.72]
+    ];
+    return pts.every(([px, py]) =>
+      lobes.some(l => {
+        const dx = (px - l.x) / l.rx;
+        const dy = (py - l.y) / l.ry;
+        return dx * dx + dy * dy <= 1.0;
+      })
+    );
+  }
+
+  function estimateTextWidth(text, fontSize) {
+    let w = 0;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      w += (code >= 0xAC00 && code <= 0xD7A3) ? fontSize * 0.96 : fontSize * 0.62;
+    }
+    return w + 14;
+  }
+
+  function buildCloudSvgHtml(words, W, H, minFont, maxFont) {
+    if (!words || !words.length) {
+      return '<p style="color:var(--text-muted); font-size:13px;">표시할 키워드가 없습니다.</p>';
+    }
+    const palette = currentTheme === 'dark' ? WC_PALETTE_DARK : WC_PALETTE_LIGHT;
+    const maxC = Math.max(...words.map(w => w.count), 1);
+    const minC = Math.min(...words.map(w => w.count), 1);
+    const placed = [];
+    const svgNodes = [];
+
+    // 부드러운 구름 실루엣 패스 (viewBox 비율에 맞춰 스케일)
+    const sx = W / 700, sy = H / 350;
+    const cloudBgPath = `
+      <g transform="scale(${sx.toFixed(3)}, ${sy.toFixed(3)})" aria-hidden="true">
+        <path d="M 150 296
+                 C 72 296, 36 254, 48 206
+                 C 56 172, 92 152, 128 154
+                 C 138 106, 186 76, 240 86
+                 C 272 34, 344 16, 408 42
+                 C 444 56, 468 82, 478 108
+                 C 526 98, 578 124, 592 168
+                 C 634 170, 662 200, 656 238
+                 C 650 274, 616 296, 566 296 Z"
+              fill="var(--cloud-fill)" stroke="var(--cloud-stroke)" stroke-width="2.2" />
+      </g>
+    `;
+
+    const centerX = W * 0.50;
+    const centerY = H * 0.56;
+
+    words.forEach((item, idx) => {
+      const ratio = maxC === minC ? 0.65 : (item.count - minC) / (maxC - minC);
+      const fontSize = Math.round(minFont + Math.pow(ratio, 0.85) * (maxFont - minFont));
+      const label = item.word;
+      const bw = estimateTextWidth(label, fontSize);
+      const bh = fontSize * 1.24;
+      const halfW = bw / 2;
+      const halfH = bh / 2;
+
+      let chosen = null;
+      const maxSteps = 520;
+      const angleOffset = (idx * 1.618) % (Math.PI * 2);
+
+      for (let step = 0; step < maxSteps; step++) {
+        const theta = angleOffset + step * 0.24;
+        const radius = step === 0 ? 0 : 4.2 * theta;
+        const x = centerX + Math.cos(theta) * radius * 1.38;
+        const y = centerY + Math.sin(theta) * radius * 0.78;
+
+        if (!isInsideCloudMask(x, y, halfW, halfH, W, H)) continue;
+
+        const pad = 4;
+        const collides = placed.some(p =>
+          Math.abs(x - p.x) < (halfW + p.halfW + pad) &&
+          Math.abs(y - p.y) < (halfH + p.halfH + pad)
+        );
+        if (!collides) {
+          chosen = { x, y, halfW, halfH };
+          break;
+        }
+      }
+
+      if (!chosen) return;
+      placed.push(chosen);
+
+      const isSel = selectedKeyword === item.word;
+      const color = palette[idx % palette.length];
+      const pillRect = isSel
+        ? `<rect x="${(chosen.x - halfW - 6).toFixed(1)}" y="${(chosen.y - halfH - 2).toFixed(1)}" width="${(bw + 12).toFixed(1)}" height="${(bh + 4).toFixed(1)}" rx="10" fill="#2563EB" />`
+        : '';
+
+      svgNodes.push(`
+        <g onclick="toggleKeywordFilter('${escapeAttr(item.word)}')" style="cursor:pointer;">
+          <title>${escapeHtml(item.word)} (${item.count}회 언급) — 클릭하여 필터링</title>
+          ${pillRect}
+          <text class="cloud-word ${isSel ? 'selected' : ''}"
+                x="${chosen.x.toFixed(1)}" y="${(chosen.y + fontSize * 0.34).toFixed(1)}"
+                text-anchor="middle" font-size="${fontSize}" fill="${color}"
+                fill-opacity="${(0.80 + ratio * 0.20).toFixed(2)}">${escapeHtml(label)}<tspan font-size="${Math.max(9, Math.round(fontSize * 0.36))}" dy="-${Math.round(fontSize * 0.35)}" fill-opacity="0.65"> ${item.count}</tspan></text>
+        </g>
+      `);
+    });
+
+    return `<svg class="cloud-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="구름 모양 수업 키워드 워드 클라우드">${cloudBgPath}${svgNodes.join('')}</svg>`;
+  }
+
+  function renderWordClouds() {
+    const words = appData.stats.wordCloud || [];
+    document.getElementById('wcCountChip').textContent = `상위 ${words.length}개 키워드`;
+    document.getElementById('wordCloudStage').innerHTML = buildCloudSvgHtml(words.slice(0, 36), 700, 350, 14, 38);
+    document.getElementById('wordCloudStageLarge').innerHTML = buildCloudSvgHtml(words.slice(0, 48), 760, 420, 14, 44);
+
+    // 키워드 TOP 20 랭킹 리스트
+    const rankBox = document.getElementById('keywordRankList');
+    const maxW = Math.max(...words.map(w => w.count), 1);
+    rankBox.innerHTML = words.slice(0, 20).map((w, i) => `
+      <button onclick="toggleKeywordFilter('${escapeAttr(w.word)}')" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; border:1px solid ${selectedKeyword === w.word ? 'var(--cat-1)' : 'var(--edge)'}; background:${selectedKeyword === w.word ? 'var(--accent-soft)' : 'var(--glass-strong)'}; color:var(--text-primary); cursor:pointer; text-align:left;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:11px; font-weight:800; color:var(--text-muted); width:18px;">${i + 1}</span>
+          <span style="font-size:13px; font-weight:700;">${escapeHtml(w.word)}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:68px; height:6px; background:var(--chip); border-radius:99px; overflow:hidden;">
+            <div style="width:${Math.round((w.count / maxW) * 100)}%; height:100%; background:var(--cat-1); border-radius:99px;"></div>
+          </div>
+          <span class="tabular-nums" style="font-size:12px; font-weight:800; color:var(--text-secondary); min-width:24px; text-align:right;">${w.count}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  /* =====================================================================
+     Edge-Case Keywords Section (소수 정예 희소·독창 키워드)
+     ===================================================================== */
+  function renderEdgeCases() {
+    const list = appData.stats.edgeCaseKeywords || [];
+    document.getElementById('edgeBadgeSummary').textContent = `희소 시그널 ${list.length}건`;
+
+    const buildCards = (items) => {
+      if (!items.length) {
+        return '<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--text-muted); font-size:13px;">아직 엣지케이스 희소 키워드가 충분하지 않습니다.</div>';
+      }
+      return items.map(e => `
+        <div class="edge-card ${selectedKeyword === e.word ? 'selected' : ''}" onclick="toggleKeywordFilter('${escapeAttr(e.word)}')">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:15px; font-weight:800; color:var(--cat-6);">#${escapeHtml(e.word)}</span>
+            <span class="delta-badge delta-pink">${e.count}건 · 상위 ${e.rarityPct}% 희소</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--text-primary); line-height:1.45;">
+            ${escapeHtml(e.sampleSummary)}
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:auto; padding-top:6px; border-top:1px dashed var(--edge-hi); font-size:11.5px; color:var(--text-muted);">
+            <span><strong>${escapeHtml(e.sampleRespondent)}</strong> · ${escapeHtml(e.sampleTools)}</span>
+            <span class="chip" style="padding:2px 7px; font-size:10.5px;">${escapeHtml(e.sampleCluster)}</span>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    document.getElementById('edgeCasesGrid').innerHTML = buildCards(list.slice(0, 6));
+    document.getElementById('edgeCasesGridFull').innerHTML = buildCards(list);
+  }
+
+  /* =====================================================================
+     Bar, Area, Donut Charts (Theme-aware)
+     ===================================================================== */
+  function setRightChartMode(mode) {
+    rightChartMode = mode;
+    renderRightBarChart();
+  }
+
+  function renderRightBarChart() {
+    const s = appData.stats;
+    const isCluster = rightChartMode === 'cluster';
+    const tickColor = currentTheme === 'dark' ? '#94A3B8' : '#64748B';
+    const gridColor = currentTheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+
+    document.getElementById('btnModeCluster').style.background = isCluster ? 'var(--accent-soft)' : 'var(--glass)';
+    document.getElementById('btnModeCluster').style.color = isCluster ? 'var(--cat-1)' : 'var(--text-secondary)';
+    document.getElementById('btnModeTools').style.background = !isCluster ? 'var(--accent-soft)' : 'var(--glass)';
+    document.getElementById('btnModeTools').style.color = !isCluster ? 'var(--cat-1)' : 'var(--text-secondary)';
+
+    const items = isCluster ? (s.clusterStats || []) : (s.topTools || []).slice(0, 7);
+    const labels = items.map(x => isCluster ? x.shortName : x.name);
+    const values = items.map(x => x.count);
+    const colors = isCluster ? items.map(x => x.color) : items.map((_, i) => i % 2 === 0 ? '#2563EB' : '#0EA5E9');
+
+    const summaryEl = document.getElementById('barLegendSummary');
+    summaryEl.innerHTML = items.slice(0, 2).map((it, idx) => `
+      <div style="display:flex; align-items:center; gap:7px;">
+        <span style="width:9px; height:9px; border-radius:50%; background:${idx === 0 ? '#2563EB' : '#0EA5E9'}; display:inline-block;"></span>
+        <span class="tabular-nums" style="font-size:19px; font-weight:800; color:var(--text-primary);">${it.count}건</span>
+        <span style="font-size:12px; color:var(--text-muted);">${escapeHtml(isCluster ? it.shortName : it.name)}</span>
+      </div>
+    `).join('');
+
+    const canvas = document.getElementById('clusterBarChart');
+    if (chartRegistry['clusterBarChart']) chartRegistry['clusterBarChart'].destroy();
+    chartRegistry['clusterBarChart'] = new Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: '사례 수', data: values, backgroundColor: colors, borderRadius: 9, barPercentage: 0.56 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11, weight: '600' } } },
+          y: { beginAtZero: true, ticks: { precision: 0, color: tickColor, font: { size: 11 } }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
+
+  function renderTimelineAreaChart() {
+    const timeline = appData.stats.timeline || [];
+    const tickColor = currentTheme === 'dark' ? '#94A3B8' : '#64748B';
+    const gridColor = currentTheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+    const canvas = document.getElementById('timelineAreaChart');
+    if (chartRegistry['timelineAreaChart']) chartRegistry['timelineAreaChart'].destroy();
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 220);
+    grad.addColorStop(0, 'rgba(37, 99, 235, 0.28)');
+    grad.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+    chartRegistry['timelineAreaChart'] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: timeline.map(t => t.label),
+        datasets: [
+          { label: '누적 사례', data: timeline.map(t => t.cumulative), borderColor: '#2563EB', backgroundColor: grad, borderWidth: 2.5, fill: true, tension: 0.36, pointRadius: 3 },
+          { label: '구간 신규', data: timeline.map(t => t.count), borderColor: '#10B981', borderDash: [4, 4], borderWidth: 1.8, fill: false, tension: 0.36, pointRadius: 2 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', align: 'end', labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+          y: { beginAtZero: true, ticks: { precision: 0, color: tickColor, font: { size: 11 } }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
+
+  function renderClusterDonutChart() {
+    const stats = (appData.stats.clusterStats || []).filter(c => c.count > 0);
+    const tickColor = currentTheme === 'dark' ? '#CBD5E1' : '#475569';
+    const top4 = stats.slice(0, 4);
+    const othersCount = stats.slice(4).reduce((s, c) => s + c.count, 0);
+    const slices = othersCount > 0 ? [...top4, { shortName: '기타', count: othersCount, color: '#94A3B8' }] : top4;
+
+    const canvas = document.getElementById('clusterDonutChart');
+    if (chartRegistry['clusterDonutChart']) chartRegistry['clusterDonutChart'].destroy();
+    chartRegistry['clusterDonutChart'] = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: slices.map(s => s.shortName),
+        datasets: [{ data: slices.map(s => s.count), backgroundColor: slices.map(s => s.color), borderColor: currentTheme === 'dark' ? '#2d3230' : '#fafaf7', borderWidth: 3, borderRadius: 5 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '60%',
+        plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 10, padding: 12, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  /* =====================================================================
+     Cluster Cards & Case Feeds
+     ===================================================================== */
+  function renderClusterCards() {
+    const stats = appData.stats.clusterStats || [];
+    const activeCluster = document.getElementById('clusterFilter').value;
+    document.getElementById('clusterCardsGrid').innerHTML = stats.map(c => `
+      <div class="cluster-card ${activeCluster === c.id ? 'active' : ''}" onclick="selectClusterFilter('${escapeAttr(c.id)}')">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <span style="font-weight:800; font-size:14px; color:var(--text-primary); display:flex; align-items:center; gap:7px;">
+            <span style="width:10px; height:10px; border-radius:50%; background:${c.color}; display:inline-block;"></span>
+            ${escapeHtml(c.name)}
+          </span>
+          <span class="delta-badge" style="background:${hexToRgba(c.color, 0.14)}; color:${c.color};">${c.count}건 · ${c.share}%</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--text-muted); line-height:1.45;">${escapeHtml(c.description)}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          ${(c.topKeywords || []).map(k => `<span class="chip">#${escapeHtml(k)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderClusterDetailedBoard() {
+    const stats = appData.stats.clusterStats || [];
+    const cases = appData.cases || [];
+    document.getElementById('clusterDetailedBoard').innerHTML = stats.map(c => {
+      const members = cases.filter(x => x.clusterId === c.id);
+      return `
+        <div style="border:1px solid var(--edge); border-radius:16px; padding:16px; background:var(--chip);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:12px; height:12px; border-radius:50%; background:${c.color};"></span>
+              <strong style="font-size:16px;">${escapeHtml(c.name)}</strong>
+              <span class="delta-badge" style="background:${hexToRgba(c.color, 0.16)}; color:${c.color};">${c.count}건 (${c.share}%)</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${(c.topKeywords || []).map(k => `<span class="chip">#${escapeHtml(k)}</span>`).join('')}
+            </div>
+          </div>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);">${escapeHtml(c.description)}</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;">
+            ${members.length ? members.map(m => `
+              <div style="background:var(--glass-strong); border:1px solid var(--edge); border-radius:12px; padding:12px 14px; font-size:12.5px;">
+                <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(m.respondent)}</div>
+                <div style="color:var(--cat-1); font-weight:700; margin-bottom:4px;">${escapeHtml(m.rawTools)}</div>
+                <div style="color:var(--text-secondary); line-height:1.45;">${escapeHtml(m.summary)}</div>
+              </div>
+            `).join('') : '<span style="color:var(--text-muted); font-size:12.5px;">아직 해당 군집에 속한 사례가 없습니다.</span>'}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderFilteredFeeds() {
+    const filtered = getFilteredCases();
+    document.getElementById('feedCountDesc').textContent = `총 ${filtered.length}건의 사례가 표시됩니다 (최신 응답 순).`;
+    document.getElementById('fullCasesDesc').textContent = `총 ${filtered.length}건의 사례를 탐색 중입니다.`;
+
+    const html = filtered.length
+      ? filtered.map(buildCaseCardHtml).join('')
+      : '<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted);">조건에 일치하는 수업 사례가 없습니다.</div>';
+
+    document.getElementById('casesFeedGrid').innerHTML = html;
+    document.getElementById('fullCasesGrid').innerHTML = html;
+  }
+
+  function buildCaseCardHtml(item) {
+    const cl = (appData.clustersMeta || []).find(c => c.id === item.clusterId) || { color: '#2563EB', name: item.clusterName };
+    const tierBadge = item.usageTier === 'high'
+      ? '<span class="delta-badge delta-up">꾸준히 활용</span>'
+      : (item.usageTier === 'medium' ? '<span class="delta-badge delta-amber">간헐적 활용</span>' : '<span class="chip">활용 점검</span>');
+
+    return `
+      <article class="case-card">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+          <div>
+            <div style="font-size:15px; font-weight:800; color:var(--text-primary);">${escapeHtml(item.respondent)}</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(item.timeLabel)} · 행 #${item.rowNumber}</div>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+            ${item.gradeClass ? `<span class="delta-badge delta-blue">${escapeHtml(item.gradeClass)}</span>` : ''}
+            <span class="delta-badge" style="background:${hexToRgba(cl.color, 0.14)}; color:${cl.color};">${escapeHtml(cl.name)}</span>
+            ${tierBadge}
+          </div>
+        </div>
+        <div style="background:var(--chip); border-radius:11px; padding:9px 12px; font-size:12.5px; color:var(--text-secondary); border-left:3px solid ${cl.color};">
+          <strong>핵심 요약:</strong> ${escapeHtml(item.summary)}
+        </div>
+        <div><span class="qa-label">1️⃣ 자주 사용하는 AI / 디지털 도구</span><span class="qa-text" style="font-weight:800; color:var(--cat-1);">${escapeHtml(item.rawTools)}</span></div>
+        <div><span class="qa-label">2️⃣ 어떤 상황에서?</span><span class="qa-text">${escapeHtml(item.situation || '-')}</span></div>
+        <div><span class="qa-label">3️⃣ 구체적 활용 방법</span><span class="qa-text">${escapeHtml(item.details || '-')}</span></div>
+        <div><span class="qa-label">4️⃣ 현재 활용 정도</span><span class="qa-text">${escapeHtml(item.usageStatus || '-')}</span></div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px dashed var(--edge-hi);">
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            ${(item.keywords || []).slice(0, 4).map(k => `<span class="chip" style="cursor:pointer;" onclick="toggleKeywordFilter('${escapeAttr(k)}')">#${escapeHtml(k)}</span>`).join('')}
+          </div>
+          ${item.hasLink
+            ? `<a href="${escapeAttr(item.resourceLink)}" target="_blank" rel="noopener" class="ctrl-btn glass" style="height:30px; font-size:12px; text-decoration:none; color:var(--cat-1);">5️⃣ 자료 링크 열기 ↗</a>`
+            : '<span style="font-size:11.5px; color:var(--text-muted);">첨부 링크 없음</span>'
+          }
+        </div>
+      </article>
+    `;
+  }
+
+  function handleCaseSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitCaseBtn');
+    const payload = {
+      respondent: document.getElementById('fRespondent').value,
+      tools: document.getElementById('fTools').value,
+      situation: document.getElementById('fSituation').value,
+      details: document.getElementById('fDetails').value,
+      status: document.getElementById('fStatus').value,
+      link: document.getElementById('fLink').value
+    };
+    btn.disabled = true; btn.textContent = '저장 중...';
+
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler((updated) => {
+          appData = updated; lastVersion = updated.liveVersion || '';
+          closeModal('addModal'); document.getElementById('caseForm').reset();
+          renderAll(); showToast('✅ 사례가 구글 스프레드시트에 저장되고 즉시 반영되었습니다!');
+          btn.disabled = false; btn.textContent = '시트에 저장 및 실시간 반영';
+        })
+        .withFailureHandler((err) => {
+          showToast('저장 실패: ' + (err && err.message ? err.message : err));
+          btn.disabled = false; btn.textContent = '시트에 저장 및 실시간 반영';
+        })
+        .submitSurveyResponse(payload);
+    } else if (window.__LOCAL_DEMO_SUBMIT__) {
+      window.__LOCAL_DEMO_SUBMIT__(payload);
+      closeModal('addModal'); document.getElementById('caseForm').reset();
+      btn.disabled = false; btn.textContent = '시트에 저장 및 실시간 반영';
+    }
+  }
+
+  function openFormOrSheet() {
+    if (appData && appData.formUrl) window.open(appData.formUrl, '_blank');
+    else openSpreadsheet();
+  }
+
+  function openSpreadsheet() {
+    if (appData && appData.spreadsheetUrl && appData.spreadsheetUrl !== '#') window.open(appData.spreadsheetUrl, '_blank');
+    else showToast('구글 스프레드시트 환경에서 배포 후 바로 열립니다.');
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || '#2563EB').replace('#', '');
+    const bigint = parseInt(clean, 16);
+    const r = (bigint >> 16) & 255, g = (bigint >> 8) & 255, b = bigint & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function escapeAttr(str) { return escapeHtml(str).replace(/\\/g, '\\\\'); }
+</script>
+
+</body>
+</html>
